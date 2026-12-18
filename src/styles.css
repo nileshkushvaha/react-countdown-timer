@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#ffd23f, #1d1a10);
+  --ink: light-dark(#1d1a10, #ffe9a3);
+  --face: light-dark(#fffdf5, #2d291a);
+  --band: light-dark(#d6336c, #ffd23f);
+  --knob: light-dark(#1d1a10, #100e08);
+  --knob-text: light-dark(#ffd23f, #ffe9a3);
+  --problem: light-dark(#8f0f3c, #ff9dbb);
+  font: 1rem/1.5 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); }
+h1, p { margin: 0; }
+main { display: grid; gap: 24px clamp(32px, 6vw, 80px); max-width: 1040px; min-height: 100vh; margin: 0 auto; padding: 24px 20px; align-content: center; justify-items: center; }
+h1 { font-size: 1.1rem; font-weight: 700; justify-self: start; }
+@media (min-width: 820px) {
+  main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  h1 { grid-column: 1 / -1; }
+}
+
+.dial { position: relative; display: grid; place-items: center; width: min(100%, 480px); aspect-ratio: 1; container-type: inline-size; }
+.dial > * { grid-area: 1 / 1; }
+.dial svg { width: 100%; }
+.face { fill: var(--face); }
+.band { fill: none; stroke: var(--band); stroke-width: 40; }
+.dial line { stroke: var(--ink); stroke-width: 1.4; }
+.knob { fill: var(--knob); }
+.time { z-index: 1; color: var(--knob-text); font-size: 13.5cqi; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.time.long { font-size: 9.5cqi; }
+@media (prefers-reduced-motion: no-preference) {
+  .over .dial { animation: shake 0.12s 10 alternate; }
+  @keyframes shake { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+}
+
+.controls, form { display: grid; gap: 8px; }
+.controls { gap: 24px; width: min(100%, 480px); }
+.status { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+button, input { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 22px; background: none; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+button.main, button[aria-pressed='true'] { background: var(--ink); color: var(--wall); }
+button.main { min-width: 140px; }
+button:hover { text-decoration: underline; text-underline-offset: 3px; }
+button.text { padding-inline: 8px; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+form label { font-weight: 700; }
+form input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 22px; background: var(--face); }
+form input::placeholder { color: var(--ink); opacity: 0.7; }
+.problem { color: var(--problem); font-weight: 700; }
+.preset { display: flex; }
+.preset button:not(:only-child):first-child { border-radius: 22px 0 0 22px; }
+.preset button:not(:only-child):last-child { border-left: 0; border-radius: 0 22px 22px 0; padding-inline: 14px; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 16px; font-weight: 700; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--ink); }
+kbd { padding: 1px 7px; border: 1px solid; border-radius: 5px; font: inherit; font-size: 0.875em; }
