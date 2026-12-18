@@ -4,7 +4,7 @@ A kitchen timer for the browser. **It stays exact when the tab is in the backgro
 
 **[Try the live demo →](https://nileshkushvaha.github.io/react-countdown-timer/)**
 
-![React 19](https://img.shields.io/badge/React-19-1d1a10) ![TypeScript](https://img.shields.io/badge/TypeScript-6-1d1a10) ![31 tests](https://img.shields.io/badge/tests-31-1d1a10) [![MIT licence](https://img.shields.io/badge/licence-MIT-d6336c)](LICENSE)
+![React 19](https://img.shields.io/badge/React-19-1d1a10) ![TypeScript](https://img.shields.io/badge/TypeScript-6-1d1a10) [![31 tests](https://img.shields.io/github/actions/workflow/status/nileshkushvaha/react-countdown-timer/tests.yml?branch=main&label=31%20tests)](https://github.com/nileshkushvaha/react-countdown-timer/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-d6336c)](LICENSE)
 
 <a href="https://nileshkushvaha.github.io/react-countdown-timer/">
 <picture>
